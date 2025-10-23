@@ -29,6 +29,18 @@ function AppContent() {
     });
   }, [loading]);
 
+  // Simple test component to verify rendering
+  const TestComponent = () => (
+    <div style={{ minHeight: '100vh', backgroundColor: 'red', padding: '2rem' }}>
+      <h1 style={{ fontSize: '2rem', fontWeight: 'bold', color: 'white' }}>TEST - App is working!</h1>
+      <p style={{ color: 'white', fontSize: '1.25rem', marginTop: '1rem' }}>If you can see this, the app is rendering correctly.</p>
+      <div style={{ marginTop: '2rem', padding: '1rem', backgroundColor: 'white', color: 'black' }}>
+        <p>Tailwind classes test:</p>
+        <div className="bg-blue-500 text-white p-4 rounded">This should be blue if Tailwind is working</div>
+      </div>
+    </div>
+  );
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-primary">
@@ -46,7 +58,8 @@ function AppContent() {
         <Navbar />
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<TestComponent />} />
+            <Route path="/home" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -86,6 +99,7 @@ function AppContent() {
 }
 
 function App() {
+  console.log('App component rendering');
   return (
     <AuthProvider>
       <AppContent />
